@@ -1,16 +1,16 @@
 import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiSearch, FiX, FiMic } from 'react-icons/fi'
+import { FiSearch, FiX } from 'react-icons/fi'
 
-export function SearchBar({ value, onChange, onClear, onKeyDown }) {
+export function SearchBar({ value, onChange, onClear, onKeyDown, loading }) {
   const [focused, setFocused] = useState(false)
   const inputRef = useRef(null)
 
   return (
     <div className={`search-bar ${focused ? 'focused' : ''}`}>
       <motion.div
-        className="search-input-wrap"
-        animate={{ boxShadow: focused ? '0 12px 40px rgba(0,0,0,0.25)' : '0 8px 24px rgba(0,0,0,0.12)' }}
+        className="search-input-wrap pill"
+        animate={{ boxShadow: focused ? '0 18px 50px rgba(3,5,14,0.45)' : '0 10px 28px rgba(3,5,14,0.28)' }}
         transition={{ type: 'spring', stiffness: 260, damping: 24 }}
       >
         <FiSearch className="icon left" aria-hidden />
@@ -18,7 +18,7 @@ export function SearchBar({ value, onChange, onClear, onKeyDown }) {
           ref={inputRef}
           className="search-input"
           type="text"
-          placeholder="Search"
+          placeholder="What are you looking for?"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setFocused(true)}
@@ -28,10 +28,10 @@ export function SearchBar({ value, onChange, onClear, onKeyDown }) {
         />
         <div className="right-actions">
           <AnimatePresence initial={false} mode="popLayout">
-            {value && (
+            {value && !loading && (
               <motion.button
                 key="clear"
-                className="icon-btn"
+                className="icon-btn subtle"
                 aria-label="Clear"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={onClear}
@@ -43,18 +43,15 @@ export function SearchBar({ value, onChange, onClear, onKeyDown }) {
                 <FiX />
               </motion.button>
             )}
-            <motion.button
-              key="mic"
-              className="icon-btn"
-              aria-label="Voice search"
-              onMouseDown={(e) => e.preventDefault()}
-              initial={{ y: 8, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 250, damping: 20, delay: 0.02 }}
-            >
-              <FiMic />
-            </motion.button>
           </AnimatePresence>
+          <motion.button
+            className={`cta ${loading ? 'loading' : ''}`}
+            aria-label="Search"
+            onMouseDown={(e) => e.preventDefault()}
+            whileTap={{ scale: 0.98 }}
+          >
+            {!loading ? <FiSearch /> : <span className="spinner" />}
+          </motion.button>
         </div>
         <motion.span
           className="focus-ring"

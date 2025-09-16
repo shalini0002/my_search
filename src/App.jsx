@@ -74,6 +74,7 @@ function App() {
           onChange={setQuery}
           onClear={() => setQuery('')}
           onKeyDown={handleKeyDown}
+          loading={loading}
         />
         <FilterChips
           categories={categories}
