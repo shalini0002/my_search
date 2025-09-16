@@ -1,0 +1,76 @@
+[
+  {
+    "id": "p-1",
+    "type": "Product",
+    "title": "Aurora Wireless Headphones",
+    "subtitle": "Immersive sound with active noise cancellation",
+    "tags": ["audio", "wireless", "anc"],
+    "href": "#"
+  },
+  {
+    "id": "a-1",
+    "type": "Article",
+    "title": "Designing Delightful Search Interactions",
+    "subtitle": "Micro-interactions that make search feel instant",
+    "tags": ["ux", "motion", "micro-interactions"],
+    "href": "#"
+  },
+  {
+    "id": "u-1",
+    "type": "User",
+    "title": "Shuma Lee",
+    "subtitle": "Motion designer and illustrator",
+    "tags": ["designer", "motion"],
+    "href": "#"
+  },
+  {
+    "id": "t-1",
+    "type": "Tag",
+    "title": "Animation",
+    "subtitle": "",
+    "tags": ["ui", "motion"],
+    "href": "#"
+  },
+  {
+    "id": "p-2",
+    "type": "Product",
+    "title": "Nimbus Smart Lamp",
+    "subtitle": "Adaptive lighting for focused work",
+    "tags": ["smart-home", "desk"],
+    "href": "#"
+  },
+  {
+    "id": "a-2",
+    "type": "Article",
+    "title": "Framer Motion Patterns for Lists",
+    "subtitle": "Staggered entrances and shared layout transitions",
+    "tags": ["react", "framer-motion"],
+    "href": "#"
+  },
+  {
+    "id": "u-2",
+    "type": "User",
+    "title": "Ava Patel",
+    "subtitle": "Product engineer",
+    "tags": ["react", "frontend"],
+    "href": "#"
+  },
+  {
+    "id": "p-3",
+    "type": "Product",
+    "title": "Voyager Backpack",
+    "subtitle": "Minimal carry with modular pockets",
+    "tags": ["travel", "everyday"],
+    "href": "#"
+  },
+  {
+    "id": "a-3",
+    "type": "Article",
+    "title": "Color Systems for Dark UI",
+    "subtitle": "Contrast, elevation and accessibility",
+    "tags": ["design", "color"],
+    "href": "#"
+  }
+]
+
+
